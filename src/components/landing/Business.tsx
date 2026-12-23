@@ -1,0 +1,6 @@
+
+export function Business() {
+  return (
+    <section id="business" className="section alt"><div className="wrap"><div className="section-heading"><p className="eyebrow">The WebHub Apps model</p><h2>Purpose and prosperity.</h2><p>We believe profitable innovation and meaningful social impact can coexist. WebHub Apps pursues both, guided by the same responsible HAI philosophy.</p></div><div className="business"><article className="card"><p className="eyebrow">Commercial development</p><h3>Build sustainable products.</h3><p>Develop useful applications, developer tools and business solutions that create value and support long-term growth.</p><ul><li>Commercial SaaS and utilities</li><li>Responsible monetization</li><li>Financial independence and sustainable engineering</li></ul></article><article className="card"><p className="eyebrow">Social impact</p><h3>Build for a better future.</h3><p>The Star Project translates technological capabilities into better access, advocacy, community empowerment and positive recognition.</p><ul><li>Digital advocacy and assistance</li><li>Community contributions and recognition</li><li>Measurable, meaningful outcomes</li></ul></article></div><div className="note">Commercial success can help sustain social initiatives. We will establish transparent funding and reporting as the project develops.</div></div></section>
+  );
+}
