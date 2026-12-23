@@ -1,6 +1,7 @@
 import type {Metadata,Viewport} from "next";
 import type {ReactNode} from "react";
 import "@/styles/globals.css";
+import "@/styles/auth.css";
 import {UniverseTransitionProvider} from "@/components/universe/UniverseTransitionProvider";
 import {ORIGIN,DESCRIPTION,PROJECT_NAME} from "@/lib/seo";
 export const metadata:Metadata={

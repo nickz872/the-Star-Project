@@ -1,2 +1,8 @@
-// Future browser-side Supabase boundary. No credentials or SDK are initialized in M0.
-export type PublicSupabaseConfig = Readonly<{url:string;publishableKey:string}>;
+"use client";
+import {createBrowserClient} from "@supabase/ssr";
+import {getSupabaseConfig} from "./index";
+import type {Database} from "./database";
+export function createClient() {
+  const config = getSupabaseConfig();
+  return config ? createBrowserClient<Database>(config.url,config.publishableKey) : null;
+}
