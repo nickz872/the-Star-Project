@@ -7,9 +7,10 @@ const reduce = matchMedia('(prefers-reduced-motion: reduce)');
 const ease = x => x*x*(3-2*x);
 const clamp = x => Math.max(0, Math.min(1, x));
 
-export function createUniverse(canvas) {
+export function createUniverse(canvas, fallback = null) {
   let gl, uniforms, program, lost = false;
-  const colors = [[17,28,54,255],[247,248,250,255]];
+  // Dark endpoint colors match The Star Project while the original shader stays unchanged.
+  const colors = [[6,7,20,255],[13,16,36,255]];
   try {
     gl = canvas.getContext('webgl', { alpha:false, antialias:false, powerPreference:'high-performance' });
     if (gl) {
@@ -55,7 +56,30 @@ export function createUniverse(canvas) {
   };
   return {
     async play({reverse=false,commit,origin}) {
-      if (reduce.matches || !gl || lost) {commit();return;}
+      if (reduce.matches) {commit();return;}
+      if (!gl || lost) {
+        if (!fallback || !fallback.animate) {commit();return;}
+        fallback.hidden = false;
+        document.body.classList.add('transitioning');
+        let committed = false, timer;
+        const commitOnce = () => {if(!committed){committed=true;commit();}};
+        const animation = fallback.animate([
+          {opacity:0,offset:0}, {opacity:1,offset:.33},
+          {opacity:1,offset:.65}, {opacity:0,offset:1}
+        ],{duration:1500,easing:'ease-in-out'});
+        const stopForMotion = () => {if(reduce.matches)animation.cancel();};
+        reduce.addEventListener?.('change',stopForMotion);
+        try {
+          timer = setTimeout(commitOnce,750);
+          await animation.finished.catch(()=>{});
+        } finally {
+          clearTimeout(timer);commitOnce();
+          reduce.removeEventListener?.('change',stopForMotion);
+          fallback.hidden=true;
+          document.body.classList.remove('transitioning');
+        }
+        return;
+      }
       const duration = reverse ? 3200 : 4200;
       canvas.hidden = false;
       document.body.classList.add('transitioning');
