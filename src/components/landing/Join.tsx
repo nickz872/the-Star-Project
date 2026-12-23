@@ -1,3 +1,4 @@
+import { UniverseLink } from "@/components/universe/UniverseLink";
 
 export function Join() {
   return (

@@ -50,8 +50,9 @@ export function createUniverse(canvas: HTMLCanvasElement, fallback: HTMLElement)
       ctx.bindBuffer(ctx.ARRAY_BUFFER,buffer);
       ctx.bufferData(ctx.ARRAY_BUFFER,new Float32Array([-1,-1,3,-1,-1,3]),ctx.STATIC_DRAW);
       const attr=ctx.getAttribLocation(program,"a");ctx.enableVertexAttribArray(attr);ctx.vertexAttribPointer(attr,2,ctx.FLOAT,false,0,0);
+      const linkedProgram=program;
       const names=["Z","uH","uA","uC","uK","uDc","uP","uT","uD"] as const;
-      uniforms=Object.fromEntries(names.map(name=>[name,ctx.getUniformLocation(program,name)])) as Uniforms;
+      uniforms=Object.fromEntries(names.map(name=>[name,ctx.getUniformLocation(linkedProgram,name)])) as Uniforms;
       endpointColors.forEach((color,i)=>{
         const texture=ctx.createTexture();if(!texture)throw new Error("Unable to allocate texture");
         textures.push(texture);ctx.activeTexture(ctx.TEXTURE0+i);ctx.bindTexture(ctx.TEXTURE_2D,texture);
@@ -92,6 +93,7 @@ export function createUniverse(canvas: HTMLCanvasElement, fallback: HTMLElement)
     }
     const ctx=gl,u=uniforms;
     if(!ctx||!u||lost){await playFallback();return;}
+    const activeCtx:WebGLRenderingContext=ctx,activeUniforms:Uniforms=u;
     const duration=reverse?3200:4200;
     canvas.hidden=false;document.body.classList.add("transitioning");
     try {
@@ -111,9 +113,9 @@ export function createUniverse(canvas: HTMLCanvasElement, fallback: HTMLElement)
             if(signal?.aborted||lost||reduce.matches){stop();return;}
             const t=clamp((now-start)/duration);
             if(t>=.53)commitOnce();
-            ctx.viewport(0,0,canvas.width,canvas.height);
-            ctx.uniform1f(u.uP,reverse?1-t:t);ctx.uniform1f(u.uT,(now-start)/1000);
-            ctx.drawArrays(ctx.TRIANGLES,0,3);
+            activeCtx.viewport(0,0,canvas.width,canvas.height);
+            activeCtx.uniform1f(activeUniforms.uP,reverse?1-t:t);activeCtx.uniform1f(activeUniforms.uT,(now-start)/1000);
+            activeCtx.drawArrays(activeCtx.TRIANGLES,0,3);
             canvas.style.opacity=String(ease(clamp(t/.13))*ease(clamp((1-t)/.13)));
             if(t<1)raf=requestAnimationFrame(frame);else stop();
           }catch(e){signal?.removeEventListener("abort",stop);reject(e);}
