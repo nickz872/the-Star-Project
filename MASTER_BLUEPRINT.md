@@ -1,6 +1,7 @@
-# The Star Project — Master Product Blueprint
+# The Star Project — Master Product Blueprint by Nicolas Zapater-Lamadrid
 
 **WebHub Apps · HAI (Human and AI Collaboration)**  
+**Creator and product lead:** [Nicolas Zapater-Lamadrid](https://github.com/nickz872) (Nick) · WebHub Apps  
 **Product definition for a production-ready application**  
 **Status:** Founding product blueprint; the current public website is a landing page, not the operational service.
 
@@ -17,6 +18,20 @@ The Star Project aims to reduce that administrative burden without taking away t
 The project is also a place to celebrate what we accomplish. We believe that helping others and receiving recognition are compatible. A meaningful achievement deserves acknowledgment, whether it was made possible by an individual, a community, a professional, a volunteer, or a human–AI collaboration.
 
 **Our mission:** No person should be denied access to help simply because navigating the system is too complicated.
+
+### The creator: Nicolas Zapater-Lamadrid
+
+Nicolas Zapater-Lamadrid (Nick) is the creator and product lead of The Star Project, a social-impact initiative within WebHub Apps. His work focuses on web application development, ethical AI collaboration, and practical digital tools that help people navigate administrative challenges and achieve their goals.
+
+Through The Star Project, Nicolas Zapater-Lamadrid is developing a human-led approach to AI-assisted digital advocacy and community recognition. His product vision combines meaningful social impact with sustainable commercial software development, guided by human dignity, privacy, accountability, and independent verification.
+
+**Explore the work:** [Nicolas Zapater-Lamadrid on GitHub](https://github.com/nickz872) · [WebHub Apps](https://webhubapps.com) · [The Star Project website](https://starproject.webhubapps.com)
+
+### AI-assisted collaboration
+
+The product vision is directed by Nicolas Zapater-Lamadrid. ChatGPT assisted with drafting and refining this product blueprint. Gemini is intended to translate the product definition into sequential development milestone contracts; Claude and Manus are proposed collaborators for design, independent review, and quality assurance, as assignments are confirmed.
+
+These names identify AI tools and intended workflow roles. They do not imply official partnerships, sponsorships, endorsements, or completed work that has not been verified.
 
 ## 2. The central philosophy: HAI
 
