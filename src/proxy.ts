@@ -17,7 +17,7 @@ export async function proxy(request:NextRequest) {
     return res;
   }
   function redirectToAuth(){
-    const res=new NextResponse(null,{status:307,headers:{Location:authPath(destination)}});
+    const res=NextResponse.redirect(new URL(authPath(destination),request.url));
     response.cookies.getAll().forEach(cookie=>res.cookies.set(cookie));
     return protect(res);
   }

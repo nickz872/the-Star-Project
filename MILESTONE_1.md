@@ -3,7 +3,7 @@
 Base: milestone-0-foundation, commit 740a66611db259e2ea9d05b4fe2cacc607ef9628. Scope: account access only. The public landing, founder/about/feed previews, original Universe transition, branding and public SEO remain unchanged. No goal, advocacy, communication, community publishing, moderation, or other M2–M10 features.
 
 ## Setup
-- Node 24.x. Run `npm install`, then `npm run verify` (the same Vercel build command). Use `npm ci` once the lockfile is committed.
+- Node 24.x. Run `npm ci`, then `npm run verify` (the same Vercel build command). The npm lockfile pins the resolved dependency graph.
 - Copy `.env.example` to `.env.local`. Supply `NEXT_PUBLIC_SUPABASE_URL` and `NEXT_PUBLIC_SUPABASE_ANON_KEY` (legacy anon or modern publishable key). Never specify a service-role key in a public variable; this milestone does not need a service role.
 - Use a dedicated Star Project Supabase project, not a database belonging to another app. Apply the versioned migration `supabase/migrations/20261223000100_star_identity.sql`.
 - Local Supabase: install its CLI, run `supabase init` if necessary, start the local stack with `supabase start`, then `supabase db reset` **only for a disposable local instance**. For hosted use, link the confirmed Star Project only (`supabase link --project-ref <your-project-ref>`), inspect existing schema and run `supabase db push`, or apply the migration in the SQL Editor once. Do not run db reset on a hosted project. The file is idempotent; the CLI was not available in the coding environment. Inspect grants, policies and advisors afterward.
